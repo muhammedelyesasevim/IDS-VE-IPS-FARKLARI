@@ -10,7 +10,7 @@ Açık örnek günlükler üzerinden IDS (saldırı tespit) ve IPS (saldırı ö
 
 ## 3. Yöntem
 1. Suricata belgelerinde kural eylemleri ve IDS/IPS (inline) modu incelendi.
-2.Suricata belgelerindeki açık eve.json örnek günlükleri ve alert.action alanı (allowed / blocked) incelendi; bu yapıya uygun örnek kayıtlar hazırlandı.
+2. Suricata belgelerindeki açık eve.json örnek günlükleri ve alert.action alanı (allowed / blocked) incelendi; bu yapıya uygun örnek kayıtlar hazırlandı.
 3. Aynı kuralın alert ve drop sürümleri için beklenen günlük farkı örnek kayıtlarla gösterildi.
 4. Sonuçlar matriste toplandı.
 
