@@ -19,6 +19,7 @@ Açık örnek günlükler üzerinden IDS (saldırı tespit) ve IPS (saldırı ö
 alert http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:1000001; rev:1;)
 drop  http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:1000001; rev:1;)
 ```
+Bu iki kural aynı anda kullanılmaz; IDS modunda alert, IPS modunda drop sürümü kullanılır.
 
 ## 4. Örnek günlük karşılaştırması
 `eve-ornek.json` dosyasında iki örnek kayıt vardır (bu kayıtlar açıklama amaçlı örnektir; kendi gerçek log çıktınızla değiştirin).
