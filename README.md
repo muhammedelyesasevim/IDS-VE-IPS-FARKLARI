@@ -10,8 +10,8 @@ Açık örnek günlükler üzerinden IDS (saldırı tespit) ve IPS (saldırı ö
 
 ## 3. Yöntem
 1. Suricata belgelerinde kural eylemleri ve IDS/IPS (inline) modu incelendi.
-2. Açık örnek günlükler (`eve.json`) incelendi; `alert.action` alanı karşılaştırıldı (`allowed` / `blocked`).
-3. Aynı imza için `alert` ve `drop` eylemlerinin günlükteki farkı gözlemlendi.
+2. Suricata belgelerindeki eve.json yapısı ve alert.action alanı (allowed / blocked) incelendi; buna uygun örnek kayıtlar oluşturuldu.
+3. Aynı kuralın alert ve drop sürümleri için beklenen günlük farkı örnek kayıtlarla gösterildi.
 4. Sonuçlar matriste toplandı.
 
 Örnek kurallar:
@@ -20,10 +20,11 @@ alert http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:
 drop  http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:1000001; rev:1;)
 ```
 Bu iki kural aynı anda kullanılmaz; IDS modunda alert, IPS modunda drop sürümü kullanılır.
+
 drop eyleminin gerçekten paketi düşürmesi için Suricata'nın inline (IPS) modda çalışması gerekir (örn. NFQUEUE veya AF_PACKET copy-mode: ips). IDS modunda drop kuralı paketi engellemez; olay yalnızca loglanır.
 
 ## 4. Örnek günlük karşılaştırması
-`eve-ornek.json` dosyasında iki örnek kayıt vardır (bu kayıtlar açıklama amaçlı örnektir; kendi gerçek log çıktınızla değiştirin).
+'eve-ornek.json' dosyasında iki örnek kayıt vardır; bu kayıtlar Suricata belgelerine dayanarak oluşturulmuş açıklama amaçlı örneklerdir.
 
 | Alan | IDS (alert) | IPS (drop) |
 |---|---|---|
