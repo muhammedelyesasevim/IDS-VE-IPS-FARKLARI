@@ -41,7 +41,7 @@ Bu iki kural aynı anda kullanılmaz; IDS modunda alert, IPS modunda drop sürü
 | Suricata eylemi | `alert` | `drop`, `reject` |
 
 ## 6. Sonuç ve değerlendirme
-**Beklenen davranışla karşılaştırma:** IDS modunda olaylar kaydedildi fakat trafik engellenmedi; IPS modunda aynı olay engellendi olarak işaretlendi. Bu beklenen davranışla uyumludur.
+**Beklenen davranışla karşılaştırma:** Bu çalışmada gerçek bir Suricata testi yapılmamıştır; örnek günlükler Suricata belgelerine dayanarak oluşturulmuştur. Belgelere göre IDS modunda alert.action değeri allowed, IPS (inline) modunda drop kuralı için blocked olarak beklenir. Örnek kayıtlar bu beklenen davranışla uyumludur.
 
 **Çıkarımlar:**
 1. IPS daha güçlü koruma sağlar, ancak yanlış pozitif durumunda hizmet kesintisine yol açabilir.
