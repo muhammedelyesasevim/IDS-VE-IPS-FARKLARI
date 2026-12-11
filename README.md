@@ -21,7 +21,7 @@ drop  http any any -> any any (msg:"ORNEK test"; content:"/test-ips"; sid:100000
 ```
 
 ## 4. Örnek günlük karşılaştırması
-`ornek-loglar/eve-ornek.json` dosyasında iki örnek kayıt vardır (bu kayıtlar açıklama amaçlı örnektir; kendi gerçek log çıktınızla değiştirin).
+`eve-ornek.json` dosyasında iki örnek kayıt vardır (bu kayıtlar açıklama amaçlı örnektir; kendi gerçek log çıktınızla değiştirin).
 
 | Alan | IDS (alert) | IPS (drop) |
 |---|---|---|
