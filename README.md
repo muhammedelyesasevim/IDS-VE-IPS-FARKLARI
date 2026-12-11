@@ -46,7 +46,7 @@ drop eyleminin gerçekten paketi düşürmesi için Suricata'nın inline (IPS) m
 **Beklenen davranışla karşılaştırma:** Bu çalışmada gerçek bir Suricata testi yapılmamıştır; örnek günlükler Suricata belgelerine dayanarak oluşturulmuştur. Belgelere göre IDS modunda alert.action değeri allowed, IPS (inline) modunda drop kuralı için blocked olarak beklenir. Örnek kayıtlar bu beklenen davranışla uyumludur.
 
 **Çıkarımlar:**
-1. IPS daha güçlü koruma sağlar, ancak yanlış pozitif durumunda hizmet kesintisine yol açabilir.
+1. IPS aktif engelleme sağlar, ancak yanlış pozitif durumunda hizmet kesintisine yol açabilir.
 2. Kuralları önce IDS modunda ayarlayıp doğruladıktan sonra IPS'e geçmek daha güvenlidir.
 
 **Sınırlılıklar:**
