@@ -1,0 +1,2 @@
+{"event_type": "alert", "src_ip": "192.168.1.10", "dest_ip": "192.168.1.20", "proto": "TCP", "alert": {"action": "allowed", "gid": 1, "signature_id": 1000001, "signature": "ORNEK test", "severity": 3}}
+{"event_type": "alert", "src_ip": "192.168.1.10", "dest_ip": "192.168.1.20", "proto": "TCP", "alert": {"action": "blocked", "gid": 1, "signature_id": 1000002, "signature": "ORNEK test", "severity": 3}}

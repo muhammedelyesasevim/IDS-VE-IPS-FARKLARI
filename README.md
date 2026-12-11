@@ -1,0 +1,55 @@
+# IDS ve IPS Farkları
+
+## 1. Amaç
+Açık örnek günlükler üzerinden IDS (saldırı tespit) ve IPS (saldırı önleme) sistemlerinin uyarı ve engelleme davranışlarını karşılaştırmak.
+
+## 2. Kavramlar
+- **IDS:** Trafiğin kopyasını (SPAN/TAP) izler, şüpheli durumda yalnızca uyarı üretir. Trafiği etkilemez.
+- **IPS:** Trafiğin yolu üzerinde (inline) çalışır; şüpheli paketi düşürür veya reddeder.
+- **Suricata:** Hem IDS hem IPS modunda çalışabilen açık kaynaklı bir motordur. Kural eylemleri: `alert`, `drop`, `reject`, `pass`.
+
+## 3. Yöntem
+1. Suricata belgelerinde kural eylemleri ve IDS/IPS (inline) modu incelendi.
+2. Açık örnek günlükler (`eve.json`) incelendi; `alert.action` alanı karşılaştırıldı (`allowed` / `blocked`).
+3. Aynı imza için `alert` ve `drop` eylemlerinin günlükteki farkı gözlemlendi.
+4. Sonuçlar matriste toplandı.
+
+Örnek kurallar:
+```
+alert http any any -> any any (msg:"ORNEK test"; content:"/test-ids"; sid:1000001; rev:1;)
+drop  http any any -> any any (msg:"ORNEK test"; content:"/test-ips"; sid:1000002; rev:1;)
+```
+
+## 4. Örnek günlük karşılaştırması
+`ornek-loglar/eve-ornek.json` dosyasında iki örnek kayıt vardır (bu kayıtlar açıklama amaçlı örnektir; kendi gerçek log çıktınızla değiştirin).
+
+| Alan | IDS (alert) | IPS (drop) |
+|---|---|---|
+| alert.action | allowed | blocked |
+| Trafik | İletilir | Düşürülür |
+
+## 5. Karşılaştırma matrisi
+| Kriter | IDS | IPS |
+|---|---|---|
+| Konum | Ağ kopyası (SPAN/TAP) | Trafiğin üzerinde (inline) |
+| Çalışma şekli | Pasif | Aktif |
+| Eylem | Uyarı üretir | Engeller / düşürür |
+| Trafiğe etkisi | Yok | Gecikme, kesinti riski |
+| Yanlış pozitif etkisi | Gereksiz uyarı | Meşru trafik engellenebilir |
+| Tek hata noktası | Hayır | Evet (inline ise) |
+| Suricata eylemi | `alert` | `drop`, `reject` |
+
+## 6. Sonuç ve değerlendirme
+**Beklenen davranışla karşılaştırma:** IDS modunda olaylar kaydedildi fakat trafik engellenmedi; IPS modunda aynı olay engellendi olarak işaretlendi. Bu beklenen davranışla uyumludur.
+
+**Çıkarımlar:**
+1. IPS daha güçlü koruma sağlar, ancak yanlış pozitif durumunda hizmet kesintisine yol açabilir.
+2. Kuralları önce IDS modunda ayarlayıp doğruladıktan sonra IPS'e geçmek daha güvenlidir.
+
+**Sınırlılıklar:**
+- Örnek günlükler küçük ve sınırlıdır.
+- Gerçek inline ağ ortamında performans testi yapılmadı.
+- Kural seti sınırlıdır.
+
+## Kaynaklar
+- Suricata Documentation: https://docs.suricata.io
