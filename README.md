@@ -24,7 +24,7 @@ Bu iki kural aynı anda kullanılmaz; IDS modunda alert, IPS modunda drop sürü
 drop eyleminin gerçekten paketi düşürmesi için Suricata'nın inline (IPS) modda çalışması gerekir (örn. NFQUEUE veya AF_PACKET copy-mode: ips). IDS modunda drop kuralı paketi engellemez; olay yalnızca loglanır.
 
 ## 4. Örnek günlük karşılaştırması
-  'eve-ornek.json' dosyasında iki örnek kayıt vardır; bu kayıtlar Suricata belgelerine dayanarak oluşturulmuş açıklama amaçlı örneklerdir.
+  `eve-ornek.json` dosyasında iki örnek kayıt vardır; bu kayıtlar Suricata belgelerine dayanarak oluşturulmuş açıklama amaçlı örneklerdir.
 
 | Alan | IDS (alert) | IPS (drop) |
 |---|---|---|
