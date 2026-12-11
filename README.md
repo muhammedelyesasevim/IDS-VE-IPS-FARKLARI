@@ -16,8 +16,8 @@ Açık örnek günlükler üzerinden IDS (saldırı tespit) ve IPS (saldırı ö
 
 Örnek kurallar:
 ```
-alert http any any -> any any (msg:"ORNEK test"; content:"/test-ids"; sid:1000001; rev:1;)
-drop  http any any -> any any (msg:"ORNEK test"; content:"/test-ips"; sid:1000002; rev:1;)
+alert http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:1000001; rev:1;)
+drop  http any any -> any any (msg:"ORNEK test"; http.uri; content:"/test"; sid:1000001; rev:1;)
 ```
 
 ## 4. Örnek günlük karşılaştırması
